@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ira Chourey — Design</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="nav">
+    <a href="index.html" class="logo-box"><span>IC</span></a> 
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects">Projects</a> 
+      <a href="Fin_Risk - RESUME.pdf" target="_blank">Resume</a>
+      <a href="design.html">Design</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <main class="design-page">
+    <div class="design-intro">
+      <h1>Design & Digital Art</h1>
+      <p class="subtext">A collection of sketches, digital illustrations, and visual experiments.</p>
+    </div>
+
+    <div class="art-gallery-wrapper">
+      <h2 class="gallery-title">Sketchbook</h2>
+
+      <div class="carousel-container">
+        <button class="nav-arrow" id="prevBtn" aria-label="Previous sketch">&#10094;</button>
+
+        <div class="image-viewport">
+          <img id="project-image" src="" alt="Sketch" />
+        </div>
+
+        <button class="nav-arrow" id="nextBtn" aria-label="Next sketch">&#10095;</button>
+      </div>
+
+      <p class="image-counter">
+        <span id="current-num">1</span> / <span id="total-num">3</span>
+      </p>
+    </div>
+
+    <div class="art-gallery-wrapper digital-section">
+      <h2 class="gallery-title">Digital Drawings</h2>
+
+      <div class="carousel-container">
+        <button class="nav-arrow" id="prevBtnDigital" aria-label="Previous drawing">&#10094;</button>
+
+        <div class="image-viewport">
+          <img id="digital-image" src="" alt="Digital Drawing" />
+        </div>
+
+        <button class="nav-arrow" id="nextBtnDigital" aria-label="Next drawing">&#10095;</button>
+      </div>
+
+      <p class="image-counter">
+        <span id="current-num-digital">1</span> / <span id="total-num-digital">3</span>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const projects = [
+      { image: "sketch1.png" },
+      { image: "sketch2.png" },
+      { image: "sketch3.png" }
+    ];
+
+    let currentIndex = 0;
+    const imgElem = document.getElementById("project-image");
+    const currentNumDisplay = document.getElementById("current-num");
+    const totalNumDisplay = document.getElementById("total-num");
+
+    totalNumDisplay.textContent = projects.length;
+
+    function updateProject(index) {
+      // Subtle fade effect
+      imgElem.style.opacity = 0;
+      setTimeout(() => {
+        imgElem.src = projects[index].image;
+        imgElem.alt = `Sketch ${index + 1}`;
+        imgElem.style.opacity = 1;
+        currentNumDisplay.textContent = index + 1;
+      }, 150);
+    }
+
+    // Connect the buttons to the click events
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + projects.length) % projects.length;
+      updateProject(currentIndex);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % projects.length;
+      updateProject(currentIndex);
+    });
+
+    // Initialize the first image
+    updateProject(currentIndex);
+
+    // Data for Digital Drawings
+    const digitalProjects = [
+      { image: "Dig_1.webm" },
+      { image: "Dig_2.png" },
+      { image: "Dig_3.png" },
+      { image: "Dig_4.png" },
+      { image: "Dig_5.png" }
+    ];
+
+    let digitalIndex = 0;
+    const digitalImgElem = document.getElementById("digital-image");
+    const digitalCurrentNum = document.getElementById("current-num-digital");
+    const digitalTotalNum = document.getElementById("total-num-digital");
+
+    digitalTotalNum.textContent = digitalProjects.length;
+
+    function updateDigitalProject(index) {
+      digitalImgElem.style.opacity = 0;
+      setTimeout(() => {
+        digitalImgElem.src = digitalProjects[index].image;
+        digitalImgElem.alt = `Digital ${index + 1}`;
+        digitalImgElem.style.opacity = 1;
+        digitalCurrentNum.textContent = index + 1;
+      }, 150);
+    }
+
+    // Event Listeners for Digital Gallery
+    document.getElementById("prevBtnDigital").addEventListener("click", () => {
+      digitalIndex = (digitalIndex - 1 + digitalProjects.length) % digitalProjects.length;
+      updateDigitalProject(digitalIndex);
+    });
+
+    document.getElementById("nextBtnDigital").addEventListener("click", () => {
+      digitalIndex = (digitalIndex + 1) % digitalProjects.length;
+      updateDigitalProject(digitalIndex);
+    });
+
+    // Initialize the first digital image
+    updateDigitalProject(digitalIndex);
+  </script>
+
+</body>
+
+</html>

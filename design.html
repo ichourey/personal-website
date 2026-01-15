@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ira Chourey — Design</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="nav">
+    <a href="index.html" class="logo-box"><span>IC</span></a>
+    <nav>
+      <a href="#" id="resumeBtn">Resume</a>
+      <a href="design.html">Design</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="design-page">
+    <div class="design-intro">
+      <h1>Design & Digital Art</h1>
+      <p class="subtext">A collection of sketches, digital illustrations, and design experiments.</p>
+    </div>
+
+    <div class="art-gallery-wrapper">
+      <div class="carousel-container">
+        <button class="nav-arrow" id="prevBtn" aria-label="Previous sketch">&#10094;</button>
+
+        <div class="image-viewport">
+          <img id="project-image" src="" alt="Sketch" />
+        </div>
+
+        <button class="nav-arrow" id="nextBtn" aria-label="Next sketch">&#10095;</button>
+      </div>
+
+      <p class="image-counter">
+        <span id="current-num">1</span> / <span id="total-num">3</span>
+      </p>
+    </div>
+
+    <div id="resumeModal" class="modal">
+      <div class="modal-content">
+        <span class="close-button" id="closeResume">&times;</span>
+        <div class="modal-header">
+          <div class="header-top">
+            <h2>Curriculum Vitae</h2>
+            <a href="Fin_Risk - RESUME.pdf" download class="github-link">Download PDF ↓</a>
+          </div>
+        </div>
+        <div class="modal-body">
+          <iframe src="Fin_Risk - RESUME.pdf" width="100%" height="750px"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // --- SKETCHBOOK GALLERY LOGIC ---
+    const projects = [
+      { image: "sketch1.png" },
+      { image: "Dig_2.png" },
+      { image: "Final_logo.png" },
+      { image: "Food_tic.png" },
+      { image: "Hackathon Post.png" },
+      { image: "Luggage Tag.png" },
+      { image: "Case Comp..png" }
+    ];
+
+    let currentIndex = 0;
+    const imgElem = document.getElementById("project-image");
+    const currentNumDisplay = document.getElementById("current-num");
+    const totalNumDisplay = document.getElementById("total-num");
+
+    totalNumDisplay.textContent = projects.length;
+
+    function updateProject(index) {
+      imgElem.style.opacity = 0;
+      setTimeout(() => {
+        imgElem.src = projects[index].image;
+        imgElem.alt = `Sketch ${index + 1}`;
+        imgElem.style.opacity = 1;
+        currentNumDisplay.textContent = index + 1;
+      }, 150);
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + projects.length) % projects.length;
+      updateProject(currentIndex);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % projects.length;
+      updateProject(currentIndex);
+    });
+
+    updateProject(currentIndex);
+
+    // --- RESUME MODAL LOGIC ---
+    const resumeModal = document.getElementById("resumeModal");
+    const resumeBtn = document.getElementById("resumeBtn");
+    const resumeClose = document.getElementById("closeResume");
+
+    resumeBtn.onclick = function(e) {
+      e.preventDefault();
+      resumeModal.style.display = "block";
+    }
+
+    resumeClose.onclick = function() {
+      resumeModal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target == resumeModal) {
+        resumeModal.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

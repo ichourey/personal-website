@@ -1,0 +1,636 @@
+/* Reset & base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  padding-top: 100px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(0, 200, 83, 0.3), transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(255, 235, 59, 0.25), transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(0, 150, 136, 0.3), transparent 40%),
+    url('grain.png'),
+    #ffffff;
+  background-repeat: repeat;
+  background-size: auto;
+  background-blend-mode: normal, normal, normal, overlay;
+  color: #000000;
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+
+  /* Add cream/off-white background */
+  background-color: #ffffff;
+  /* soft cream color */
+
+  /* Add a slight shadow for separation */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+  /* Make it fixed at the top so it stays on scroll (optional) */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1rem;
+  text-decoration: none; /* Removes the underline */
+  color: #000000;         /* Keeps it black */
+  transition: opacity 0.3s ease;
+}
+
+.logo:hover {
+  opacity: 0.6; /* Matches the hover effect of your other nav links */
+}
+
+.logo-box {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Square Styling */
+  width: 35px;
+  height: 35px;
+  background-color: #2b7979; /* Your accent color */
+  border-radius: 4px;        /* Small radius for a "soft" square look */
+  
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.logo-box span {
+  color: #ffffff;            /* White text inside the box */
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+/* Hover effect */
+.logo-box:hover {
+  transform: scale(1.05);
+  background-color: #000000; /* Turns black on hover */
+}
+
+.nav a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  color: #000000;
+  transition: opacity 0.3s ease;
+}
+
+.nav a:hover {
+  opacity: 0.6;
+}
+
+/* Intro Card */
+.intro-card {
+  height: calc(100vh - 6rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: left;
+  /* align text left for better reading */
+  padding: 0 2rem;
+  gap: 3rem;
+  /* spacing between text and image */
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.intro-content {
+  flex: 1;
+}
+
+.intro-card h1 {
+  font-size: 2.5rem;
+  line-height: 1.3;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.subtext {
+  font-size: 1rem;
+  opacity: 0.7;
+  margin-bottom: 2rem;
+}
+
+.links a {
+  margin: 0 1rem;
+  text-decoration: none;
+  color: #2b7979;
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+}
+
+.links a:hover {
+  opacity: 0.7;
+}
+
+.intro-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.intro-image img {
+  max-width: 325px;
+  max-height: 325px;
+  border-radius: 50%;
+  /* <-- makes it a circle */
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.nav a.active {
+  font-weight: bold;
+  color: #2b7979;
+  /* your accent color */
+  pointer-events: none;
+  /* disable clicking on the current page */
+  opacity: 1;
+}
+
+/* --- Design Page Section --- */
+.design-page {
+  padding-top: 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.design-intro {
+  margin-bottom: 3rem;
+  padding: 0 2rem;
+}
+
+.gallery-title {
+  font-size: 1.5rem;
+  color: #2b7979;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* Gallery Carousel */
+.art-gallery-wrapper {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 1rem 1rem 2rem 1rem; /* Reduced padding */
+  margin: 0 auto 4rem auto;
+  max-width: 1000px; /* Limits the overall width of the section */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.carousel-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem; /* Space between arrows and image */
+}
+
+/* Smaller Viewport */
+/* Ensure the viewport actually crops or contains the image */
+.image-viewport {
+  flex: 1;
+  max-width: 500px; 
+  height: 350px;       /* Slightly smaller height to feel more compact */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /*background: rgba(0, 0, 0, 0.03); /* Subtle backdrop to see the container boundaries */
+  border-radius: 10px;
+  overflow: hidden;    /* This prevents the image from "bleeding" out */
+  position: relative;
+}
+
+/* This is the most important part */
+#project-image, #digital-image {
+  width: 100%;        /* Forces image to respect container width */
+  height: 100%;       /* Forces image to respect container height */
+  object-fit: contain; /* Scales the image so it fits WITHOUT being cut off */
+  display: block;
+}
+
+#project-image {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  object-fit: contain;
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Modern Circular Arrows */
+.nav-arrow {
+  background: white;
+  border: none;
+  color: #2b7979;
+  font-size: 1.2rem;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: all 0.2s ease;
+  flex-shrink: 0; /* Prevents arrows from squishing */
+}
+
+.nav-arrow:hover {
+  background: #2b7979;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+.nav-arrow:active {
+  transform: translateY(0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .carousel-container {
+    gap: 0.5rem;
+  }
+  
+  .image-viewport {
+    height: 350px;
+  }
+  
+  .nav-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+}
+
+/* --- Projects Section --- */
+
+.projects-container {
+  max-width: 1000px;
+  /* Aligns roughly with your intro card width */
+  margin: 4rem auto;
+  padding: 0 2rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: #000;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  /* Changed from 40px to 100% */
+  height: 3px;
+  background-color: #2b7979;
+  border-radius: 2px;
+  /* Optional: rounds the edges of the bar slightly */
+}
+
+.projects-grid {
+  display: grid;
+  /* Creates a responsive grid: cards will be at least 300px, or stack if space is tight */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  /* Using a semi-transparent white to let your background gradients/grain peek through slightly */
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(5px);
+  /* Smooth modern glass effect */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  border-color: #2b7979;
+  /* Highlights border on hover */
+}
+
+.project-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: #2b7979;
+  /* Using your accent color */
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+  /* Keeps the buttons aligned at the bottom */
+}
+
+/* Skills/Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tags span {
+  background: rgba(43, 121, 121, 0.1);
+  /* Light version of your accent color */
+  color: #2b7979;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.5px;
+}
+
+/* Action Link */
+.view-link {
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.view-link:hover {
+  color: #2b7979;
+}
+
+/* Mobile Adjustment */
+@media (max-width: 768px) {
+  .projects-container {
+    margin-top: 2rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    /* Force single column on mobile */
+  }
+}
+
+/* Modal Background */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+}
+
+/* Modal Box */
+.modal-content {
+  background-color: #fff;
+  margin: 5% auto;
+  padding: 2rem;
+  width: 80%;
+  max-width: 1000px;
+  border-radius: 20px;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.close-button {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #666;
+}
+
+.modal-header {
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 1rem;
+}
+
+.modal-tabs {
+  margin-top: 1rem;
+}
+
+.tab-btn {
+  padding: 8px 20px;
+  border: 1px solid #2b7979;
+  background: transparent;
+  color: #2b7979;
+  cursor: pointer;
+  border-radius: 50px;
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.tab-btn.active {
+  background: #2b7979;
+  color: white;
+}
+
+iframe {
+  border: none;
+  border-radius: 10px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.github-link {
+  text-decoration: none;
+  color: #2b7979;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 5px 12px;
+  border: 1px dashed #2b7979;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.github-link:hover {
+  background-color: #2b7979;
+  color: white;
+}
+
+/* Ensure the iframe looks clean on mobile */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+    margin: 10% auto;
+    padding: 1rem;
+  }
+  
+  iframe {
+    height: 400px;
+  }
+
+  .header-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* Contact Page Specifics */
+.contact-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 100px);
+  padding: 2rem;
+}
+
+.contact-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 3rem;
+  border-radius: 20px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.contact-methods-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px; /* Space between links and the bar */
+  margin: 1.5rem 0 2.5rem 0;
+  font-size: 0.95rem;
+}
+
+.contact-link {
+  text-decoration: none;
+  color: #2b7979; /* Your accent teal */
+  font-weight: 600;
+  transition: opacity 0.3s ease;
+}
+
+.contact-link:hover {
+  opacity: 0.6;
+  text-decoration: underline;
+}
+
+.separator {
+  color: #ccc; /* Light grey so it doesn't distract from the links */
+  font-weight: 300;
+  user-select: none; /* Prevents users from accidentally highlighting the bar */
+}
+
+/* Mobile check: if the screen is too small, they will stack so they don't overlap */
+@media (max-width: 480px) {
+  .contact-methods-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .separator {
+    display: none; /* Hide the bar on mobile stacks */
+  }
+}
+
+/* Form Styling */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.submit-btn {
+  background-color: #2b7979;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.submit-btn:hover {
+  background-color: #000;
+  transform: translateY(-2px);
+}
+
+.site-footer {
+  padding: 4rem 2rem 2rem; /* Big top padding to give the page breathing room */
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.footer-line {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #2b7979, transparent);
+  width: 60%;
+  margin: 0 auto 2rem;
+  opacity: 0.3;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #2b7979;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #000;
+}
+
+.footer-links span {
+  color: #ccc;
+  user-select: none;
+}

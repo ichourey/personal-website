@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ira Chourey — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="nav">
+    <a href="index.html" class="logo-box"><span>IC</span></a>
+    <nav>
+      <a href="#" id="resumeBtn">Resume</a>
+      <a href="design.html">Design</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="intro-card">
+    <div class="intro-content">
+      <h1>Hi, I’m Ira! <br /></h1>
+      <p class="subtext">I’m studying Mathematical/Financial Analysis & Risk Management at the University of Waterloo. I
+        enjoy coding, math, and design :)</p>
+    </div>
+
+    <div class="intro-image">
+      <img src="my-face.jpeg" alt="Ira Chourey" />
+    </div>
+  </main>
+
+  <section id="projects" class="projects-container">
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-info">
+          <h3>Spotify Sentiment Forecasting</h3>
+          <p class="project-subtitle">Fluctuation of Musical Valence: A Time Series Analysis</p>
+
+          <p>
+            Analyzed 60 years of Spotify data (1960–2020) to forecast global musical sentiment.
+            I modeled a non-stationary decline in "Valence" using <strong>ARIMA, SARIMA, and Holt-Winters</strong>
+            to identify long-term emotional trends in music.
+          </p>
+
+          <div class="tags">
+            <span>STAT 443</span>
+            <span>Time Series</span>
+            <span>Forecasting</span>
+            <span>R</span>
+          </div>
+
+          <a href="#" class="view-link">Read Full Report →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-info">
+          <h3>Portfolio Website</h3>
+          <p>Designed and developed a personal portfolio using HTML and CSS to showcase my work at Waterloo.</p>
+          <div class="tags">
+            <span>HTML/CSS/JS</span>
+            <span>UI Design</span>
+          </div>
+          <a href="#top" class="view-link">You’re looking at it!</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-info">
+          <h3>RPA: Process Streamlining</h3>
+          <p class="project-subtitle">Work Term Report — MPBSD</p>
+
+          <p>
+            Developed a technical recommendation for the <strong>Ministry of Public and Business Service
+              Delivery</strong>
+            on implementing Robotic Process Automation (RPA) to automate access form procedures and reduce manual entry.
+          </p>
+
+          <div class="tags">
+            <span>Government</span>
+            <span>Process Optimization</span>
+            <span>RPA</span>
+          </div>
+
+          <a href="#" class="view-link" id="rpaBtn">Read Report →</a>
+        </div>
+      </div>
+
+      <div id="rpaModal" class="modal">
+        <div class="modal-content">
+          <span class="close-button" id="closeRpa">&times;</span>
+
+          <div class="modal-header">
+            <div class="header-top">
+              <h2>Streamlining Access Forms using RPA</h2>
+              <span class="github-link">1B Work Term Report</span>
+            </div>
+          </div>
+
+          <div class="modal-body">
+            <iframe src="RPA - Report.pdf" width="100%" height="600px"></iframe>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <span class="close-button" id="closeSpotify">&times;</span>
+
+      <div class="modal-header">
+        <div class="header-top">
+          <h2>Spotify Sentiment Analysis</h2>
+          </div>
+
+        <div class="modal-tabs">
+          <button class="tab-btn active" onclick="showFile('report', this)">Full Report</button>
+          <button class="tab-btn" onclick="showFile('code', this)">R Code & Results</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <iframe id="pdfViewer" src="Report_Group6.pdf" width="100%" height="600px"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="resumeModal" class="modal">
+    <div class="modal-content">
+      <span class="close-button" id="closeResume">&times;</span>
+      
+      <div class="modal-header">
+        <div class="header-top">
+          <h2>Curriculum Vitae</h2>
+          <a href="Fin_Risk - RESUME.pdf" download class="github-link">Download PDF ↓</a>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <iframe src="Fin_Risk - RESUME.pdf" width="100%" height="750px"></iframe>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+<footer class="site-footer">
+  <div class="footer-line"></div>
+  <div class="footer-content">
+    <p>© 2026 Ira Chourey</p>
+    <div class="footer-links">
+      <a href="mailto:ichourey@uwaterloo.ca">Email</a>
+      <span>•</span>
+      <a href="https://linkedin.com/in/ichourey/" target="_blank">LinkedIn</a>
+      <span>•</span>
+      <a href="https://github.com/ichourey" target="_blank">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // --- MODAL ELEMENTS ---
+  const spotifyModal = document.getElementById("projectModal");
+  const rpaModal     = document.getElementById("rpaModal");
+  const resumeModal  = document.getElementById("resumeModal");
+
+  // --- OPEN BUTTONS ---
+  const spotifyBtn = document.querySelector(".view-link"); 
+  const rpaBtn     = document.getElementById("rpaBtn");
+  const resumeBtn  = document.getElementById("resumeBtn");
+
+  // --- CLOSE BUTTONS ---
+  const spotifyClose = document.getElementById("closeSpotify");
+  const rpaClose     = document.getElementById("closeRpa");
+  const resumeClose  = document.getElementById("closeResume");
+
+  // --- OPEN LOGIC ---
+  spotifyBtn.onclick = (e) => { e.preventDefault(); spotifyModal.style.display = "block"; }
+  rpaBtn.onclick     = (e) => { e.preventDefault(); rpaModal.style.display = "block"; }
+  resumeBtn.onclick  = (e) => { e.preventDefault(); resumeModal.style.display = "block"; }
+
+  // --- CLOSE LOGIC ---
+  spotifyClose.onclick = () => { spotifyModal.style.display = "none"; }
+  rpaClose.onclick     = () => { rpaModal.style.display = "none"; }
+  resumeClose.onclick  = () => { resumeModal.style.display = "none"; }
+
+  // --- GLOBAL CLOSE (Click outside box) ---
+  window.onclick = function(event) {
+    if (event.target == spotifyModal) spotifyModal.style.display = "none";
+    if (event.target == rpaModal)     rpaModal.style.display = "none";
+    if (event.target == resumeModal)  resumeModal.style.display = "none";
+  }
+
+  // --- SPOTIFY TAB SWITCHER ---
+  function showFile(type, element) {
+    const viewer = document.getElementById("pdfViewer");
+    const buttons = document.querySelectorAll(".tab-btn");
+    
+    buttons.forEach(btn => btn.classList.remove('active'));
+    element.classList.add('active');
+
+    if (type === 'report') {
+      viewer.src = "files/report.pdf";
+    } else if (type === 'code') {
+      viewer.src = "Spotify_RCode.pdf";
+    }
+  }
+</script>
+
+</html>
